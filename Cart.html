@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart | Indian Restaurant</title>
+  <link rel="stylesheet" href="cart.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <a href="Menu.html">Indian Restaurant</a>
+    </div>
+
+    <div class="header-right">
+      <div class="cart-pill" aria-label="Cart items">
+        🛒 Items: <span id="cartCount">0</span>
+      </div>
+      <a class="link-btn" href="Menu.html">← Menu</a>
+      <button class="danger-btn" id="clearCartBtn" type="button">Clear</button>
+      <a class="payment-btn" href="Payment.html">Proceed to Payment</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Your Cart</h1>
+
+    <div class="empty" id="cartEmpty" hidden>
+      Your cart is empty. <a href="Menu.html">Go to Menu</a>
+    </div>
+
+    <div class="cart-list" id="cartList" aria-label="Cart items list"></div>
+
+    <div class="coupon" aria-label="Apply coupon">
+      <div class="coupon-title">Coupon</div>
+      <div class="coupon-row">
+        <input id="couponCode" type="text" placeholder="Enter coupon code (e.g., SAVE10)" autocomplete="off">
+        <button id="applyCouponBtn" type="button" class="small-btn">Apply</button>
+      </div>
+      <div class="coupon-msg" id="couponMsg" aria-live="polite"></div>
+    </div>
+
+    <div class="summary" aria-label="Cart summary">
+      <div class="summary-row"><span>Total quantity</span><strong id="totalQty">0</strong></div>
+      <div class="summary-row"><span>Subtotal</span><strong>₹<span id="subtotalAmount">0</span></strong></div>
+      <div class="summary-row"><span>Discount</span><strong class="discount">- ₹<span id="discountAmount">0</span></strong></div>
+      <div class="summary-row total"><span>Payable</span><strong>₹<span id="totalAmount">0</span></strong></div>
+    </div>
+  </main>
+
+  <script>
+    function readCart(){
+      try{
+        return JSON.parse(localStorage.getItem("cart")) || [];
+      }catch(e){
+        return [];
+      }
+    }
+
+    function saveCart(cart){
+      localStorage.setItem("cart", JSON.stringify(cart));
+    }
+
+    function formatINR(value){
+      return Math.round(Number(value) || 0).toString();
+    }
+
+    const COUPONS = {
+      SAVE10: { type: "percent", value: 10 },
+      FLAT50: { type: "flat", value: 50 },
+      WELCOME20: { type: "percent", value: 20 },
+    };
+
+    let appliedCoupon = null; // { code, type, value }
+
+    function loadCoupon(){
+      try{
+        let raw = localStorage.getItem("appliedCoupon");
+        appliedCoupon = raw ? JSON.parse(raw) : null;
+      }catch(e){
+        appliedCoupon = null;
+      }
+    }
+
+    function saveCoupon(){
+      try{
+        if(appliedCoupon){
+          localStorage.setItem("appliedCoupon", JSON.stringify(appliedCoupon));
+        }else{
+          localStorage.removeItem("appliedCoupon");
+        }
+      }catch(e){
+        // ignore
+      }
+    }
+
+    function computeDiscount(subtotal){
+      if(!appliedCoupon) return 0;
+      if(appliedCoupon.type === "flat"){
+        return Math.min(Number(appliedCoupon.value) || 0, subtotal);
+      }
+      if(appliedCoupon.type === "percent"){
+        let pct = Number(appliedCoupon.value) || 0;
+        let amount = Math.round((subtotal * pct) / 100);
+        return Math.min(amount, subtotal);
+      }
+      return 0;
+    }
+
+    function escapeHTML(text){
+      return (text || "")
+        .toString()
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/\"/g,"&quot;")
+        .replace(/'/g,"&#39;");
+    }
+
+    function aggregateCart(cart){
+      let map = new Map();
+      let totalAmount = 0;
+
+      cart.forEach(function(item){
+        if(!item) return;
+        let name = item.name;
+        let price = Number(item.price) || 0;
+        totalAmount += price;
+
+        let key = (name || "") + "||" + price;
+        let existing = map.get(key);
+        if(existing){
+          existing.qty += 1;
+        }else{
+          map.set(key, { name: name, price: price, qty: 1 });
+        }
+      });
+
+      let rows = Array.from(map.values())
+        .sort(function(a,b){
+          return (a.name || "").localeCompare((b.name || ""));
+        })
+        .map(function(row){
+          return Object.assign(row, { subtotal: row.qty * row.price });
+        });
+
+      let totalQty = cart.length;
+      return { rows: rows, totalQty: totalQty, totalAmount: totalAmount };
+    }
+
+    function addOne(name, price){
+      let cart = readCart();
+      cart.push({ name: name, price: price });
+      saveCart(cart);
+      render();
+    }
+
+    function removeOne(name, price){
+      let cart = readCart();
+      let index = cart.findIndex(function(item){
+        return item && item.name === name && Number(item.price) === Number(price);
+      });
+      if(index === -1) return;
+      cart.splice(index, 1);
+      saveCart(cart);
+      render();
+    }
+
+    function clearCart(){
+      localStorage.removeItem("cart");
+      appliedCoupon = null;
+      saveCoupon();
+      render();
+    }
+
+    function render(){
+      let cart = readCart();
+      let agg = aggregateCart(cart);
+      let subtotal = agg.totalAmount;
+      let discount = computeDiscount(subtotal);
+      let payable = Math.max(0, subtotal - discount);
+
+      let cartCountEl = document.getElementById("cartCount");
+      if(cartCountEl) cartCountEl.innerText = agg.totalQty;
+
+      let emptyEl = document.getElementById("cartEmpty");
+      let listEl = document.getElementById("cartList");
+
+      if(!listEl) return;
+
+      if(agg.totalQty === 0){
+        listEl.innerHTML = "";
+        emptyEl && (emptyEl.hidden = false);
+      }else{
+        emptyEl && (emptyEl.hidden = true);
+      }
+
+      listEl.innerHTML = agg.rows.map(function(row){
+        let safeName = escapeHTML(row.name || "");
+        let encodedName = encodeURIComponent(row.name || "");
+        let key = (row.name || "") + "||" + row.price;
+        return `
+          <div class="cart-row" data-key="${key.replace(/\"/g, "&quot;")}">
+            <div class="row-left">
+              <div class="item-name">${safeName}</div>
+              <div class="item-price">₹${formatINR(row.price)}</div>
+            </div>
+            <div class="row-right">
+              <div class="qty-control" aria-label="Quantity controls">
+                <button class="qty-btn" type="button" data-action="minus" data-name="${encodedName}" data-price="${row.price}">−</button>
+                <span class="qty-value" aria-live="polite">${row.qty}</span>
+                <button class="qty-btn" type="button" data-action="plus" data-name="${encodedName}" data-price="${row.price}">+</button>
+              </div>
+              <div class="item-subtotal">₹${formatINR(row.subtotal)}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("totalQty").innerText = agg.totalQty;
+      document.getElementById("subtotalAmount").innerText = formatINR(subtotal);
+      document.getElementById("discountAmount").innerText = formatINR(discount);
+      document.getElementById("totalAmount").innerText = formatINR(payable);
+
+      // Coupon UI state
+      let couponInput = document.getElementById("couponCode");
+      let couponBtn = document.getElementById("applyCouponBtn");
+      let couponMsg = document.getElementById("couponMsg");
+
+      if(couponInput){
+        couponInput.disabled = (agg.totalQty === 0);
+        if(appliedCoupon && !couponInput.value){
+          couponInput.value = appliedCoupon.code || "";
+        }
+      }
+      if(couponBtn){
+        couponBtn.disabled = (agg.totalQty === 0);
+      }
+      if(couponMsg){
+        couponMsg.innerText = appliedCoupon
+          ? ("Coupon applied: " + appliedCoupon.code + " (Discount ₹" + formatINR(discount) + ").")
+          : "";
+      }
+    }
+
+    function applyCoupon(){
+      let input = document.getElementById("couponCode");
+      let msg = document.getElementById("couponMsg");
+      let code = (input ? input.value : "").trim().toUpperCase();
+
+      if(!code){
+        appliedCoupon = null;
+        saveCoupon();
+        msg && (msg.innerText = "Coupon removed.");
+        render();
+        return;
+      }
+
+      let coupon = COUPONS[code];
+      if(!coupon){
+        appliedCoupon = null;
+        saveCoupon();
+        msg && (msg.innerText = "Invalid coupon code.");
+        render();
+        return;
+      }
+
+      appliedCoupon = { code: code, type: coupon.type, value: coupon.value };
+      saveCoupon();
+      render();
+    }
+
+    document.addEventListener("click", function(e){
+      let btn = e.target && e.target.closest && e.target.closest("button.qty-btn");
+      if(!btn) return;
+
+      let action = btn.getAttribute("data-action");
+      let encodedName = btn.getAttribute("data-name") || "";
+      let price = Number(btn.getAttribute("data-price")) || 0;
+
+      let name = "";
+      try{
+        name = decodeURIComponent(encodedName);
+      }catch(e){
+        name = encodedName;
+      }
+
+      if(action === "plus") addOne(name, price);
+      if(action === "minus") removeOne(name, price);
+    });
+
+    let clearBtn = document.getElementById("clearCartBtn");
+    clearBtn && clearBtn.addEventListener("click", function(){
+      clearCart();
+    });
+
+    let applyCouponBtn = document.getElementById("applyCouponBtn");
+    applyCouponBtn && applyCouponBtn.addEventListener("click", applyCoupon);
+
+    let couponInput = document.getElementById("couponCode");
+    couponInput && couponInput.addEventListener("keydown", function(e){
+      if(e.key === "Enter"){
+        e.preventDefault();
+        applyCoupon();
+      }
+    });
+
+    loadCoupon();
+    render();
+  </script>
+</body>
+</html>

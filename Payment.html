@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment | Indian Restaurant</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="payment.css">
+</head>
+<body>
+
+<header>
+  <div class="logo"><a href="Menu.html">Indian Restaurant</a></div>
+  <div class="header-right">
+    <div class="cart-pill" aria-label="Cart items">🛒 Items: <span id="cartCount">0</span></div>
+    <a class="link-btn" href="Cart.html">← Cart</a>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="grid">
+    <section class="panel" aria-label="Order summary">
+      <h2>Order Summary</h2>
+      <div class="empty" id="cartEmpty" hidden>
+        Your cart is empty. <a href="Menu.html">Go to Menu</a>
+      </div>
+      <div id="cartItems" class="cart-items"></div>
+
+      <div class="coupon" aria-label="Apply coupon">
+        <div class="coupon-title">Coupon</div>
+        <div class="coupon-row">
+          <input id="couponCode" type="text" placeholder="Enter coupon code (e.g., SAVE10)" autocomplete="off">
+          <button id="applyCouponBtn" type="button" class="small-btn">Apply</button>
+        </div>
+        <div class="coupon-msg" id="couponMsg" aria-live="polite"></div>
+      </div>
+
+      <div class="total-row">
+        <div>Total items: <span id="totalQty">0</span></div>
+        <div class="total-amount">Total: ₹<span id="totalAmount">0</span></div>
+      </div>
+
+      <div class="bill" aria-label="Bill details">
+        <div class="bill-row"><span>Subtotal</span><strong>₹<span id="subtotalAmount">0</span></strong></div>
+        <div class="bill-row"><span>Discount</span><strong class="discount">- ₹<span id="discountAmount">0</span></strong></div>
+        <div class="bill-row total"><span>Payable</span><strong>₹<span id="payableAmount">0</span></strong></div>
+      </div>
+
+      <div class="qr" id="upiQrBox" aria-label="UPI QR code">
+        <div class="qr-title">UPI QR (Upload)</div>
+        <div class="qr-sub">Upload your shop UPI QR image to show customers.</div>
+
+        <div class="qr-preview" id="qrPreviewWrap">
+          <img id="upiQrImg" alt="UPI QR Code" hidden>
+          <div class="qr-placeholder" id="qrPlaceholder">No QR uploaded</div>
+        </div>
+
+        <div class="qr-actions">
+          <input id="upiQrUpload" type="file" accept="image/*">
+          <button id="removeQrBtn" type="button" class="small-btn">Remove</button>
+        </div>
+        <div class="coupon-msg" id="qrMsg" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Customer and payment details">
+      <h2>Customer &amp; Payment Details</h2>
+
+      <form id="paymentForm" onsubmit="payNow(event)">
+
+        <div class="form-grid">
+          <label class="field">
+            <span>Full Name</span>
+            <input id="fullName" type="text" placeholder="Full Name" autocomplete="name" required>
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input id="email" type="email" placeholder="Email" autocomplete="email" required>
+          </label>
+          <label class="field">
+            <span>Phone Number</span>
+            <input id="phone" type="tel" placeholder="Phone Number" inputmode="tel" autocomplete="tel" required>
+          </label>
+          <label class="field full">
+            <span>Delivery Address</span>
+            <input id="address" type="text" placeholder="Delivery Address" autocomplete="street-address" required>
+          </label>
+        </div>
+
+        <div class="method">
+          <div class="method-title">Payment Method</div>
+          <div class="method-options" role="radiogroup" aria-label="Payment method">
+            <label class="method-option">
+              <input type="radio" name="payMethod" value="upi" checked>
+              <span>UPI</span>
+            </label>
+            <label class="method-option">
+              <input type="radio" name="payMethod" value="cod">
+              <span>Cash on Delivery</span>
+            </label>
+            <label class="method-option">
+              <input type="radio" name="payMethod" value="card">
+              <span>Card</span>
+            </label>
+          </div>
+
+          <div class="method-panels">
+            <div class="method-panel" data-method="upi">
+              <label class="field">
+                <span>UPI ID</span>
+                <input id="upiId" type="text" placeholder="example@bank" autocomplete="off">
+              </label>
+              <div class="hint">Tip: UPI ID looks like <span class="mono">name@bank</span>.</div>
+            </div>
+
+            <div class="method-panel" data-method="cod" hidden>
+              <div class="cod-box">
+                Pay when your order is delivered to your address.
+              </div>
+            </div>
+
+            <div class="method-panel" data-method="card" hidden>
+              <div class="form-grid">
+                <label class="field full">
+                  <span>Card Number</span>
+                  <input id="cardNumber" type="text" placeholder="1234 5678 9012 3456" inputmode="numeric" autocomplete="cc-number">
+                </label>
+                <label class="field">
+                  <span>Expiry (MM/YY)</span>
+                  <input id="cardExpiry" type="text" placeholder="MM/YY" inputmode="numeric" autocomplete="cc-exp">
+                </label>
+                <label class="field">
+                  <span>CVV</span>
+                  <input id="cardCvv" type="password" placeholder="CVV" inputmode="numeric" autocomplete="cc-csc">
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button id="payBtn" type="submit">Pay Now</button>
+        <div class="hint" id="payHint">Choose a payment method and submit to place your order.</div>
+        <div class="success" id="successMessage" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+  </div>
+ <script src="payment.js"></script>
+
+
+</main>
+
+</body>
+</html>

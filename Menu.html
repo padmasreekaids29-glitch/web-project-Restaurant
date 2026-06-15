@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Indian Restaurant</title>
+
+<link rel="stylesheet" href="menu.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<header>
+<div class="logo">Indian Restaurant</div>
+
+<div class="cart-area">
+<a class="cart-icon" href="Cart.html">
+🛒 Cart (<span id="cartCount">0</span>)
+</a>
+
+<button class="payment-btn" onclick="window.location.href='Payment.html'">
+Proceed to Payment
+</button>
+</div>
+</header>
+
+
+<h1 class="menu-title">Our Menu</h1>
+
+
+<div class="menu-buttons">
+<button onclick="filterMenu('all')" class="active">All</button>
+<button onclick="filterMenu('veg')">Veg</button>
+<button onclick="filterMenu('nonveg')">Non-Veg</button>
+<button onclick="filterMenu('snacks')">Snacks</button>
+<button onclick="filterMenu('desserts')">Desserts</button>
+</div>
+
+<div class="menu-toolbar" aria-label="Menu search">
+  <div class="search-wrap">
+    <label class="sr-only" for="menuSearch">Search food</label>
+    <input id="menuSearch" type="search" placeholder="Search food name (e.g., biryani, dosa, brownie)">
+    <button class="search-clear" id="menuClear" type="button" aria-label="Clear search" title="Clear">×</button>
+  </div>
+  <div class="search-meta" id="searchMeta" aria-live="polite"></div>
+</div>
+
+
+<div class="menu-container">
+
+<div class="menu-card ">
+<img src="dessert.avif">
+<h3>ice vanila</h3>
+<p>₹60</p>
+<button onclick="addToCart('vanila',60)">Add to Cart</button>
+</div>
+
+<div class="menu-card ">
+<img src="chocolate cake.jpg">
+<h3>chocolate cake</h3>
+<p>₹60</p>
+<button onclick="addToCart('chocolate cake',60)">Add to Cart</button>
+</div>
+
+<div class="menu-card desserts">
+<img src="ice cream.jpg">
+<h3>ice cream</h3>
+<p>₹60</p>
+<button onclick="addToCart('ice cream',60)">Add to Cart</button>
+</div>
+
+<div class="menu-card desserts">
+<img src="brownie.jpg">
+<h3>brownie</h3>
+<p>₹30</p>
+<button onclick="addToCart('brownie',30)">Add to Cart</button>
+</div>
+
+<div class="menu-card desserts">
+<img src="cheese cake.jpg">
+<h3>cheese cake</h3>
+<p>₹80</p>
+<button onclick="addToCart('cheese cake',80)">Add to Cart</button>
+</div>
+
+<div class="menu-card desserts">
+<img src="apple pie.jpg">
+<h3>apple pie</h3>
+<p>₹60</p>
+<button onclick="addToCart('apple pie',60)">Add to Cart</button>
+</div>
+<div class="menu-card desserts">
+<img src="cup cake.jpg">
+<h3>cup cake</h3>
+<p>₹60</p>
+<button onclick="addToCart('cup cake',60)">Add to Cart</button>
+</div>
+<div class="menu-card desserts">
+<img src="donuts.jpg">
+<h3>donuts</h3>
+<p>₹60</p>
+<button onclick="addToCart('donuts',60)">Add to Cart</button>
+</div>
+<div class="menu-card desserts">
+<img src="pudding.jpg">
+<h3>pudding</h3>
+<p>₹60</p>
+<button onclick="addToCart('pudding',60)">Add to Cart</button>
+</div>
+<div class="menu-card desserts">
+<img src="tiramisu.jpg">
+<h3>tiramisu</h3>
+<p>₹60</p>
+<button onclick="addToCart('tiramisu',60)">Add to Cart</button>
+</div><div class="menu-card desserts">
+<img src="macrons.jpg">
+<h3>macrons</h3>
+<p>₹60</p>
+<button onclick="addToCart('macrons',60)">Add to Cart</button>
+</div>
+
+<div class="menu-card desserts">
+<img src="waffles.jpg">
+<h3>waffles</h3>
+<p>₹60</p>
+<button onclick="addToCart('waffles',60)">Add to Cart</button>
+</div>
+
+<div class="menu-card desserts">
+<img src="crepes.jpg">
+<h3>crepes</h3>
+<p>₹60</p>
+<button onclick="addToCart('crepes',60)">Add to Cart</button>
+</div>
+
+<div class="menu-card desserts">
+<img src="musse.jpg">
+<h3>mousse</h3>
+<p>₹60</p>
+<button onclick="addToCart('mousse',60)">Add to Cart</button>
+</div>
+
+<div class="menu-card desserts">
+<img src="banana split.jpg">
+<h3>banana split</h3>
+<p>₹60</p>
+<button onclick="addToCart('banana split',60)">Add to Cart</button>
+</div>
+
+<div class="menu-card desserts">
+<img src="milk oreo shake.jpg">
+<h3>milk oreo shake</h3>
+<p>₹60</p>
+<button onclick="addToCart('milk oreo shake',60)">Add to Cart</button>
+</div>
+
+<div class="menu-card desserts">
+<img src="fruit custard.jpg">
+<h3>furit custard</h3>
+<p>₹60</p>
+<button onclick="addToCart('fruit custard',60)">Add to Cart</button>
+</div>
+
+<div class="menu-card desserts">
+<img src="carrot cake.jpg">
+<h3>carrot cake</h3>
+<p>₹60</p>
+<button onclick="addToCart('carrot cake',60)">Add to Cart</button>
+</div>
+
+<div class="menu-card desserts">
+<img src="red velvet cake.jpg">
+<h3>red velvet cake</h3>
+<p>₹60</p>
+<button onclick="addToCart('red velvet cake',60)">Add to Cart</button>
+</div>
+
+<div class="menu-card desserts">
+<img src="pancake.jpg">
+<h3>pancake</h3>
+<p>₹60</p>
+<button onclick="addToCart('pancake',60)">Add to Cart</button>
+</div>
+
+<div class="menu-card desserts">
+<img src="rasagulla.jpg">
+<h3>rasagulla</h3>
+<p>₹60</p>
+<button onclick="addToCart('rasagulla',60)">Add to Cart</button>
+</div>
+
+<div class="menu-card desserts">
+<img src="kheer.jpg">
+<h3>kheer</h3>
+<p>₹60</p>
+<button onclick="addToCart('kheer',60)">Add to Cart</button>
+</div>
+
+<div class="menu-card desserts">
+<img src="jalebi.jpg">
+<h3>jalebi</h3>
+<p>₹60</p>
+<button onclick="addToCart('jalebi',60)">Add to Cart</button>
+</div>
+
+<div class="menu-card desserts">
+<img src="laddu.jpg">
+<h3>laddu</h3>
+<p>₹60</p>
+<button onclick="addToCart('laddu',60)">Add to Cart</button>
+</div>
+
+<div class="menu-card desserts">
+<img src="halwa.jpg">
+<h3>halwa</h3>
+<p>₹60</p>
+<button onclick="addToCart('halwa',60)">Add to Cart</button>
+</div>
+
+<div class="menu-card desserts">
+<img src="panna cotta.jpg">
+<h3>panna cotta</h3>
+<p>₹60</p>
+<button onclick="addToCart('panna cotta',60)">Add to Cart</button>
+</div>
+
+<div class="menu-card desserts">
+<img src="bakava.jpg">
+<h3>baklava</h3>
+<p>₹60</p>
+<button onclick="addToCart('baklava',60)">Add to Cart</button>
+</div>
+
+<div class="menu-card desserts">
+<img src="fruit tart.jpg">
+<h3>fruit tart</h3>
+<p>₹60</p>
+<button onclick="addToCart('furit tart',60)">Add to Cart</button>
+</div>
+
+<div class="menu-card desserts">
+<img src="rice pudding.jpg">
+<h3>rice pudding</h3>
+<p>₹60</p>
+<button onclick="addToCart('rice pudding',60)">Add to Cart</button>
+</div>
+
+
+
+
+
+
+<div class="menu-card veg">
+<img src="veg meals.jpg">
+<h3>veg meals</h3>
+<p>₹60</p>
+<button onclick="addToCart('dosa',60)">Add to Cart</button>
+</div>
+
+<div class="menu-card veg">
+<img src="dosa.jpg">
+<h3>dosa</h3>
+<p>₹60</p>
+<button onclick="addToCart('dosa',60)">Add to Cart</button>
+</div>
+
+
+<div class="menu-card veg">
+<img src="veg soup.jpg">
+<h3>veg soup</h3>
+<p>₹60</p>
+<button onclick="addToCart('veg soup',60)">Add to Cart</button>
+</div>
+
+
+<div class="menu-card veg">
+<img src="veg noodles.jpg">
+<h3>veg noodles</h3>
+<p>₹60</p>
+<button onclick="addToCart('veg noodles',60)">Add to Cart</button>
+</div>
+
+
+<div class="menu-card veg">
+<img src="veg pulo.jpg">
+<h3>veg pulo</h3>
+<p>₹60</p>
+<button onclick="addToCart('veg pulo',60)">Add to Cart</button>
+</div>
+
+
+<div class="menu-card veg">
+<img src="curd rice.jpg">
+<h3>curd rice</h3>
+<p>₹60</p>
+<button onclick="addToCart('curd rice',60)">Add to Cart</button>
+</div>
+
+
+<div class="menu-card veg">
+<img src="tomato rice.jpg">
+<h3>tomato rice</h3>
+<p>₹60</p>
+<button onclick="addToCart('tomato rice',60)">Add to Cart</button>
+</div>
+
+
+<div class="menu-card veg">
+<img src="upma.jpg">
+<h3>upma</h3>
+<p>₹60</p>
+<button onclick="addToCart('upma',60)">Add to Cart</button>
+</div>
+
+
+<div class="menu-card veg">
+<img src="pongal.jpg">
+<h3>pongal</h3>
+<p>₹60</p>
+<button onclick="addToCart('pongal',60)">Add to Cart</button>
+</div>
+
+
+<div class="menu-card veg">
+<img src="mixed veg curry.jpg">
+<h3>veg curry</h3>
+<p>₹60</p>
+<button onclick="addToCart('veg curry',60)">Add to Cart</button>
+</div>
+
+
+<div class="menu-card veg">
+<img src="chole.jpg">
+<h3>chole</h3>
+<p>₹60</p>
+<button onclick="addToCart('chole',60)">Add to Cart</button>
+</div>
+
+
+<div class="menu-card veg">
+<img src="rajma.jpg">
+<h3>rajma</h3>
+<p>₹60</p>
+<button onclick="addToCart('rajma',60)">Add to Cart</button>
+</div>
+
+
+<div class="menu-card veg">
+<img src="aloo gobi.jpg">
+<h3>aloo gobi</h3>
+<p>₹60</p>
+<button onclick="addToCart('aloo gobi',60)">Add to Cart</button>
+</div>
+
+
+<div class="menu-card veg">
+<img src="dal tadka.jpg">
+<h3>dal tadka</h3>
+<p>₹60</p>
+<button onclick="addToCart('dal tadka',60)">Add to Cart</button>
+</div>
+
+
+<div class="menu-card veg">
+<img src="paneer tikka.jpg">
+<h3>paneer tikka</h3>
+<p>₹60</p>
+<button onclick="addToCart('paneer tikka',60)">Add to Cart</button>
+</div>
+
+
+<div class="menu-card veg">
+<img src="masala dosa.jpg">
+<h3>masala dosa</h3>
+<p>₹60</p>
+<button onclick="addToCart('masala dosa',60)">Add to Cart</button>
+</div>
+
+
+<div class="menu-card veg">
+<img src="idly.jpg">
+<h3>idly</h3>
+<p>₹60</p>
+<button onclick="addToCart('idly',60)">Add to Cart</button>
+</div>
+
+
+<div class="menu-card veg">
+<img src="sambar.jpg">
+<h3>sambar</h3>
+<p>₹60</p>
+<button onclick="addToCart('sambar',60)">Add to Cart</button>
+</div>
+
+
+<div class="menu-card veg">
+<img src="veg soup.jpg">
+<h3>veg soup</h3>
+<p>₹60</p>
+<button onclick="addToCart('veg soup',60)">Add to Cart</button>
+</div>
+
+
+<div class="menu-card veg">
+<img src="veg manchurian.jpg">
+<h3>veg manchurian/h3>
+<p>₹60</p>
+<button onclick="addToCart('veg manchurian',60)">Add to Cart</button>
+</div>
+
+
+<div class="menu-card veg">
+<img src="veg briyani.jpg">
+<h3>veg briyani</h3>
+<p>₹60</p>
+<button onclick="addToCart('veg briyani',60)">Add to Cart</button>
+</div>
+
+
+<div class="menu-card veg">
+<img src="kadai paneer.jpg">
+<h3>kadai paneer</h3>
+<p>₹60</p>
+<button onclick="addToCart('kadai paneer',60)">Add to Cart</button>
+</div>
+
+
+<div class="menu-card veg">
+<img src="veg kuruma.jpg">
+<h3>veg kuruma</h3>
+<p>₹60</p>
+<button onclick="addToCart('veg kuruma',60)">Add to Cart</button>
+</div>
+
+
+<div class="menu-card veg">
+<img src="veg salad.jpg">
+<h3>veg salad</h3>
+<p>₹60</p>
+<button onclick="addToCart('dosa',60)">Add to Cart</button>
+</div>
+
+<div class="menu-card veg">
+<img src="paneer Butter Masala.jpg">
+<h3>Paneer Butter Masala</h3>
+<p>₹200</p>
+<button onclick="addToCart('Paneer Butter Masala',200)">Add to Cart</button>
+</div>
+
+<div class="menu-card nonveg">
+<img src="chicken leg.jpg" >
+<h3>Chicken Leg</h3>
+<p>₹240</p>
+<button onclick="addToCart('Chicken Leg',240)">Add to Cart</button>
+</div>
+
+
+<div class="menu-card nonveg">
+<img src="Mutton Biryani.jpg">
+<h3>Mutton Biryani</h3>
+<p>₹240</p>
+<button onclick="addToCart('Mutton briyani',240)">Add to Cart</button>
+</div>
+<div class="menu-card nonveg">
+<img src="chicken gravy.png">
+<h3>chicken gravy</h3>
+<p>₹240</p>
+<button onclick="addToCart('Chicken gravy',240)">Add to Cart</button>
+</div>
+
+<div class="menu-card nonveg">
+<img src="chicken lalipop.jpg">
+<h3>Chicken lalipop</h3>
+<p>₹240</p>
+<button onclick="addToCart('Chicken lalipop',240)">Add to Cart</button>
+</div>
+<div class="menu-card nonveg">
+<img src="Mutton Biryani.jpg">
+<h3>Mutton Biryani</h3>
+<p>₹240</p>
+<button onclick="addToCart('Mutton briyani',240)">Add to Cart</button>
+</div>
+<div class="menu-card nonveg">
+<img src="chicken leg.jpg" >
+<h3>Chicken Leg</h3>
+<p>₹240</p>
+<button onclick="addToCart('Chicken Leg',240)">Add to Cart</button>
+</div>
+<div class="menu-card nonveg">
+<img src="Grilled Chicken.jpg">
+<h3>Grilled chicken</h3>
+<p>₹240</p>
+<button onclick="addToCart('Grilled chicken',240)">Add to Cart</button>
+</div>
+<div class="menu-card nonveg">
+<img src="Biriyani.1.jpg" >
+<h3>briyani</h3>
+<p>₹240</p>
+<button onclick="addToCart('briyani',240)">Add to Cart</button>
+</div>
+<div class="menu-card nonveg">
+<img src="Chicken Shawarma.jpg" >
+<h3>Chicken shawarma</h3>
+<p>₹240</p>
+<button onclick="addToCart('Chicken shawarma',240)">Add to Cart</button>
+</div>
+<div class="menu-card nonveg">
+<img src="porata.jpg" >
+<h3>porata</h3>
+<p>₹240</p>
+<button onclick="addToCart('porata',240)">Add to Cart</button>
+</div>
+<div class="menu-card nonveg">
+<img src="non-veg meals.jpg" >
+<h3>non-veg meals</h3>
+<p>₹240</p>
+<button onclick="addToCart('non-veg meals',240)">Add to Cart</button>
+</div>
+<div class="menu-card nonveg">
+<img src="Mutton paya.jpg" >
+<h3>mutton paya</h3>
+<p>₹240</p>
+<button onclick="addToCart('mutton paya',240)">Add to Cart</button>
+</div>
+
+
+
+
+
+
+
+
+<div class="menu-card snacks">
+<img src="samosa.jpg">
+<h3>Samosa</h3>
+<p>₹40</p>
+<button onclick="addToCart('Samosa',40)">Add to Cart</button>
+</div>
+<div class="menu-card snacks">
+<img src="POPPABLES.jpg">
+<h3>POPPABLES</h3>
+<p>₹40</p>
+<button onclick="addToCart('POPPABLES',40)">Add to Cart</button>
+</div>
+
+<div class="menu-card snacks">
+<img src="CHOCOLATE.jpg">
+<h3>CHOCOLATE</h3>
+<p>₹40</p>
+<button onclick="addToCart('CHOCOLATE',40)">Add to Cart</button>
+</div>
+
+
+<div class="menu-card snacks">
+<img src="panipuri.jpg">
+<h3>panipuri</h3>
+<p>₹40</p>
+<button onclick="addToCart('panipuri',40)">Add to Cart</button>
+</div>
+
+
+<div class="menu-card snacks">
+<img src="potato chips.jpg">
+<h3>potato chips</h3>
+<p>₹40</p>
+<button onclick="addToCart('potato chips',40)">Add to Cart</button>
+</div>
+
+<div class="menu-card snacks">
+<img src="popcorn.jpg">
+<h3>popcorn</h3>
+<p>₹40</p>
+<button onclick="addToCart('popcorn',40)">Add to Cart</button>
+</div>
+
+<div class="menu-card snacks">
+<img src="french fries.jpg">
+<h3>french fries</h3>
+<p>₹40</p>
+<button onclick="addToCart('french fries',40)">Add to Cart</button>
+</div>
+
+<div class="menu-card snacks">
+<img src="nachos.jpg">
+<h3>nachos</h3>
+<p>₹40</p>
+<button onclick="addToCart('nachos',40)">Add to Cart</button>
+</div>
+
+
+<div class="menu-card snacks">
+<img src="pakora.jpg">
+<h3>pakora</h3>
+<p>₹40</p>
+<button onclick="addToCart('pakora',40)">Add to Cart</button>
+</div>
+
+
+<div class="menu-card snacks">
+<img src="spring roll.jpg">
+<h3>spring roll</h3>
+<p>₹40</p>
+<button onclick="addToCart('spring roll',40)">Add to Cart</button>
+</div>
+
+
+<div class="menu-card snacks">
+<img src="sandwich.jpg">
+<h3>sandwich</h3>
+<p>₹40</p>
+<button onclick="addToCart('sandwich',40)">Add to Cart</button>
+</div>
+
+
+<div class="menu-card snacks">
+<img src="burger.jpg">
+<h3>burger</h3>
+<p>₹40</p>
+<button onclick="addToCart('burger',40)">Add to Cart</button>
+</div>
+
+
+<div class="menu-card snacks">
+<img src="pizza.jpg">
+<h3>pizza</h3>
+<p>₹40</p>
+<button onclick="addToCart('pizza',40)">Add to Cart</button>
+</div>
+
+
+<div class="menu-card snacks">
+<img src="nuggets.jpg">
+<h3>nuggets</h3>
+<p>₹40</p>
+<button onclick="addToCart('nuggets',40)">Add to Cart</button>
+</div>
+
+
+<div class="menu-card snacks">
+<img src="hot dog.jpg">
+<h3>hot dog</h3>
+<p>₹40</p>
+<button onclick="addToCart('hot dog',40)">Add to Cart</button>
+</div>
+
+
+<div class="menu-card snacks">
+<img src="pretzels.jpg">
+<h3>pretzels</h3>
+<p>₹40</p>
+<button onclick="addToCart('pretzels',40)">Add to Cart</button>
+</div>
+
+<div class="menu-card snacks">
+<img src="cheese ball.jpg">
+<h3>cheese balls</h3>
+<p>₹40</p>
+<button onclick="addToCart('cheese balls',40)">Add to Cart</button>
+</div>
+
+<div class="menu-card snacks">
+<img src="crackers.jpg">
+<h3>crakers</h3>
+<p>₹40</p>
+<button onclick="addToCart('crakers',40)">Add to Cart</button>
+</div>
+
+<div class="menu-card snacks">
+<img src="oreo biscuits.jpg">
+<h3>oreo biscuts</h3>
+<p>₹40</p>
+<button onclick="addToCart('oreo biscuts',40)">Add to Cart</button>
+</div>
+
+<div class="menu-card snacks">
+<img src="toast.jpg">
+<h3>toast</h3>
+<p>₹40</p>
+<button onclick="addToCart('toast',40)">Add to Cart</button>
+</div>
+
+<div class="menu-card snacks">
+<img src="corn dog.jpg">
+<h3>corn dog</h3>
+<p>₹40</p>
+<button onclick="addToCart('corn dog',40)">Add to Cart</button>
+</div>
+
+<div class="menu-card snacks">
+<img src="onion rings.jpg">
+<h3>onion rings</h3>
+<p>₹40</p>
+<button onclick="addToCart('onion rings',40)">Add to Cart</button>
+</div>
+
+<div class="menu-card snacks">
+<img src="tacos.jpg">
+<h3>taccos</h3>
+<p>₹40</p>
+<button onclick="addToCart('taccos',40)">Add to Cart</button>
+</div>
+
+<div class="menu-card snacks">
+<img src="burritos.jpg">
+<h3>burritos</h3>
+<p>₹40</p>
+<button onclick="addToCart('burritos',40)">Add to Cart</button>
+</div>
+
+<div class="menu-card snacks">
+<img src="shawarma.jpg">
+<h3>shawarma</h3>
+<p>₹40</p>
+<button onclick="addToCart('shawarma',40)">Add to Cart</button>
+</div>
+
+<div class="menu-card snacks">
+<img src="momos.jpg">
+<h3>momos</h3>
+<p>₹40</p>
+<button onclick="addToCart('momos',40)">Add to Cart</button>
+</div>
+
+<div class="menu-card snacks">
+<img src="cutlet.jpg">
+<h3>cutlet</h3>
+<p>₹40</p>
+<button onclick="addToCart('cutlet',40)">Add to Cart</button>
+</div>
+
+<div class="menu-card snacks">
+<img src="vada.jpg">
+<h3>vada</h3>
+<p>₹40</p>
+<button onclick="addToCart('vada',40)">Add to Cart</button>
+</div>
+
+<div class="menu-card snacks">
+<img src="bhel puri.jpg">
+<h3>bhel puri</h3>
+<p>₹40</p>
+<button onclick="addToCart('bhel puri',40)">Add to Cart</button>
+</div>
+
+<div class="menu-card snacks">
+<img src="sev puri.jpg">
+<h3>sev puri</h3>
+<p>₹40</p>
+<button onclick="addToCart('sev puri',40)">Add to Cart</button>
+</div>
+
+<div class="menu-card snacks">
+<img src="dhokla.jpg">
+<h3>dhokla</h3>
+<p>₹40</p>
+<button onclick="addToCart('dhokla',40)">Add to Cart</button>
+</div>
+
+<div class="menu-card snacks">
+<img src="murukku.jpg">
+<h3>muruku</h3>
+<p>₹40</p>
+<button onclick="addToCart('muruku',40)">Add to Cart</button>
+</div>
+
+
+<div class="menu-card desserts">
+<img src="GULAB JAMUN.jpg">
+<h3>Gulab Jamun</h3>
+<p>₹60</p>
+<button onclick="addToCart('Gulab Jamun',60)">Add to Cart</button>
+</div>
+
+</div>
+<script src="menu.js"></script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,303 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:#f5f5f5;
+  color:#222;
+}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:white;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 8%;
+  box-shadow:0 2px 10px rgba(0,0,0,0.1);
+  gap:14px;
+}
+
+.logo a{
+  text-decoration:none;
+  font-size:22px;
+  font-weight:700;
+  color:#6b2a2a;
+}
+
+.header-right{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+}
+
+.cart-pill{
+  background:#a30000;
+  color:white;
+  padding:10px 16px;
+  border-radius:999px;
+  font-weight:700;
+  white-space:nowrap;
+}
+
+.container{
+  max-width:980px;
+  margin:26px auto;
+  padding:0 8% 50px;
+}
+
+h1{
+  font-size:34px;
+  margin:18px 0 18px;
+}
+
+.empty{
+  background:white;
+  padding:18px;
+  border-radius:12px;
+  box-shadow:0 4px 16px rgba(0,0,0,0.08);
+}
+
+.empty a{
+  color:#a30000;
+  font-weight:600;
+  text-decoration:none;
+}
+
+.cart-list{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  margin-top:10px;
+}
+
+.coupon{
+  margin-top:14px;
+  padding:12px;
+  border-radius:14px;
+  border:1px solid #eee;
+  background:#fffdfd;
+  box-shadow:0 4px 16px rgba(0,0,0,0.08);
+}
+
+.coupon-title{
+  font-weight:900;
+  color:#6b2a2a;
+  margin-bottom:8px;
+}
+
+.coupon-row{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.coupon-row input{
+  flex:1;
+  min-width:220px;
+  padding:12px;
+  border:1px solid #ddd;
+  border-radius:10px;
+  outline:none;
+}
+
+.coupon-row input:focus{
+  border-color:#a30000;
+  box-shadow:0 0 0 4px rgba(163,0,0,0.12);
+}
+
+.small-btn{
+  padding:12px 14px;
+  border-radius:10px;
+  background:#531515;
+  color:white;
+  border:none;
+  cursor:pointer;
+  font-weight:800;
+}
+
+.small-btn:hover{
+  background:#661c1b;
+}
+
+.small-btn:disabled{
+  opacity:0.65;
+  cursor:not-allowed;
+}
+
+.coupon-msg{
+  margin-top:8px;
+  font-size:13px;
+  color:#555;
+  font-weight:800;
+  min-height:18px;
+}
+
+.cart-row{
+  background:white;
+  border-radius:14px;
+  padding:14px 16px;
+  box-shadow:0 4px 16px rgba(0,0,0,0.08);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.row-left{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  min-width:220px;
+}
+
+.item-name{
+  font-weight:700;
+  font-size:16px;
+  color:#4a1c1c;
+}
+
+.item-price{
+  color:#ff3b3b;
+  font-weight:700;
+  font-size:14px;
+}
+
+.row-right{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.item-subtotal{
+  min-width:90px;
+  text-align:right;
+  font-weight:800;
+  color:#6b2a2a;
+}
+
+.qty-control{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:#faf3f3;
+  padding:8px 10px;
+  border-radius:12px;
+}
+
+.qty-value{
+  min-width:26px;
+  text-align:center;
+  font-weight:800;
+  color:#6b2a2a;
+}
+
+.qty-btn{
+  width:34px;
+  height:34px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  padding:0;
+  background:#6b2a2a;
+  color:white;
+  font-size:18px;
+  line-height:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:0.2s;
+}
+
+.qty-btn:hover{
+  background:#a30000;
+}
+
+.link-btn{
+  text-decoration:none;
+  background:#eee;
+  color:#222;
+  padding:10px 14px;
+  border-radius:10px;
+  font-weight:600;
+}
+
+.payment-btn{
+  text-decoration:none;
+  background:#b10e0e;
+  color:white;
+  padding:10px 16px;
+  border-radius:10px;
+  font-weight:700;
+}
+
+.payment-btn:hover{
+  background:#d22a2a;
+}
+
+.danger-btn{
+  background:#fff0f0;
+  color:#a30000;
+  border:1px solid rgba(163,0,0,0.3);
+  padding:10px 14px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:700;
+}
+
+.danger-btn:hover{
+  background:#ffe2e2;
+}
+
+.summary{
+  margin-top:18px;
+  background:white;
+  border-radius:14px;
+  padding:16px;
+  box-shadow:0 4px 16px rgba(0,0,0,0.08);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  font-weight:800;
+}
+
+.summary-row{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.summary-row.total{
+  padding-top:10px;
+  border-top:1px solid #eee;
+  font-size:16px;
+  color:#4a1c1c;
+}
+
+.discount{
+  color:#0b6a33;
+}
+
+@media(max-width:640px){
+  .container{
+    padding:0 6% 50px;
+  }
+  h1{
+    font-size:28px;
+  }
+  .row-right{
+    width:100%;
+    justify-content:space-between;
+  }
+  .item-subtotal{
+    text-align:left;
+  }
+}

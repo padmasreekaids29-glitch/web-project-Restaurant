@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Delicious Bites</title>
+    <link rel="icon" href="logo.png" type="image/png">
+    <link rel="stylesheet" href="restaurant.css">
+</head>
+
+<body class="auth-page">
+    <div class="sticky-shell">
+        <header class="site-header">
+            <div class="brand">
+                <img class="brand-logo" src="logo.1.jpg" alt="Restaurant Logo">
+                <div class="brand-text">
+                    <div class="brand-kicker">INDIAN-STYLE RESTAURANT</div>
+                    <h1 class="brand-title">Delicious Bites Restaurant</h1>
+                    <p class="brand-subtitle">Login</p>
+                </div>
+            </div>
+            <div class="account-pill" id="accountPill" hidden></div>
+        </header>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+            <a href="Restaurant.html">Home</a>
+            <a href="Menu.html">Menu</a>
+            <a href="About.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="Booking.html">Booking</a>
+            <a class="nav-auth" href="Login.html" data-auth="logged_out">Login</a>
+            <a class="nav-auth" href="Logout.html" data-auth="logged_in">Logout</a>
+        </nav>
+    </div>
+
+    <main class="page">
+        <div class="auth-card">
+            <h2>Login</h2>
+            <p class="muted">Demo login (no backend): enter any email and password.</p>
+
+            <form id="loginForm" class="auth-form" autocomplete="on">
+                <label>
+                    Full Name
+                    <input type="text" name="name" placeholder="Your name" minlength="2">
+                </label>
+
+                <label>
+                    Email
+                    <input type="email" name="email" placeholder="you@example.com" required>
+                </label>
+
+                <label>
+                    Password
+                    <input type="password" name="password" placeholder="••••••••" required minlength="4">
+                </label>
+
+                <button type="submit">Login</button>
+                <div class="notice" id="loginNotice" role="status" aria-live="polite"></div>
+            </form>
+        </div>
+    </main>
+
+    <script src="Restaurant.js"></script>
+</body>
+
+</html>

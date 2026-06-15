@@ -1,0 +1,185 @@
+<header class="navbar">
+    <h2 class="logo">Indian Restaurant</h2>
+
+    <div class="cart-section">
+        <button class="cart-btn">
+            🛒 Cart (<span id="cart-count">0</span>)
+        </button>
+
+        <button class="payment-btn" onclick="goToPayment()">
+            Proceed to Payment
+        </button>
+    </div>
+</header>
+
+<div class="menu-buttons">
+  <button onclick="filterMenu('all')">All</button>
+  <button onclick="filterMenu('veg')">Veg</button>
+  <button onclick="filterMenu('nonveg')">Non-Veg</button>
+  <button onclick="filterMenu('snacks')">Snacks</button>
+  <button onclick="filterMenu('desserts')">Desserts</button>
+  <button onclick="filterMenu('others')">Others</button>
+</div>
+<div class="menu-container">
+
+  <!-- Non Veg -->
+  <div class="menu-card veg">
+    <img src="paneer.jpg">
+    <h3>Paneer Butter Masala</h3>
+    <p>₹200</p>
+    <button onclick="addToCart()">Add to Cart</button>
+</div>
+
+
+  <!-- Non Veg -->
+  <div class="menu-card veg">
+    <img src="paneer.jpg">
+    <h3>Paneer Butter Masala</h3>
+    <p>₹200</p>
+    <button onclick="addToCart()">Add to Cart</button>
+</div>
+
+
+  <!-- Veg -->
+  <div class="menu-card veg">
+    <img src="paneer.jpg">
+    <h3>Paneer Butter Masala</h3>
+    <p>₹200</p>
+    <button>Add to Cart</button>
+  </div>
+
+  <!-- Snacks -->
+  <div class="menu-card snacks">
+    <img src="samosa.jpg">
+    <h3>Samosa</h3>
+    <p>₹40</p>
+    <button>Add to Cart</button>
+  </div>
+
+  <!-- Desserts -->
+  <div class="menu-card desserts">
+    <img src="gulabjamun.jpg">
+    <h3>Gulab Jamun</h3>
+    <p>₹60</p>
+    <button>Add to Cart</button>
+  </div>
+
+</div>
+<script>
+function filterMenu(category) {
+
+  let items = document.querySelectorAll(".menu-card");
+
+  items.forEach(item => {
+
+    if(category === "all"){
+      item.style.display = "block";
+    }
+
+    else if(item.classList.contains(category)){
+      item.style.display = "block";
+    }
+
+    else{
+      item.style.display = "none";
+    }
+
+  });
+
+}
+
+
+
+let cartCount = 0;
+
+function addToCart(){
+
+    cartCount++;
+
+    document.getElementById("cart-count").innerText = cartCount;
+
+}
+
+function goToPayment(){
+
+    if(cartCount === 0){
+        alert("Your cart is empty!");
+    }
+    else{
+        window.location.href = "Payment.html";
+    }
+
+}
+
+
+</script>
+
+<style> 
+
+.menu-buttons{
+  text-align:center;
+  margin:20px;
+}
+
+.menu-buttons button{
+  padding:10px 20px;
+  margin:5px;
+  border:none;
+  background:#7a2e2e;
+  color:white;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+.menu-container{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.menu-card{
+  width:250px;
+  padding:15px;
+  background:#f5f5f5;
+  border-radius:15px;
+  text-align:center;
+}
+
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 40px;
+    background:#f3f3f3;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+}
+
+.cart-section{
+    display:flex;
+    gap:10px;
+}
+
+.cart-btn{
+    background:#a30000;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.payment-btn{
+    background:#d60000;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+</style>
